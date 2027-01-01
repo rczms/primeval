@@ -79,6 +79,10 @@ Three bug fixes changed some of these files since:
 - Degenerate probes are merged, and `MismatchesProbe` is empty if the merged variants differ: `results_wobbled.csv` of `aho_mm1_cross`, `aho_mm2`, `bowtie_mm2`, `bowtie_mm3_cross` and `bowtie_prebuilt`.
 - Variants of one degenerate probe no longer count as "More than 1 probe binding to amplicon.": `results.csv` and `results_wobbled.csv` of the same five scenarios.
 
+### Melting temperatures compared with version 1
+
+primer3-py 2.4.0 corrected three mismatch parameters, so Tm and dG of some oligos that bind with mismatches differ from version 1, by more than 10 °C in extreme cases. Hits and amplicons are not affected, as they do not depend on Tm.
+
 ## Changes from version 1
 
 | Version 1 | Version 2 |
