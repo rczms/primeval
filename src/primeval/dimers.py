@@ -43,8 +43,7 @@ def _dimer_matrix(dimers: pd.DataFrame) -> pd.DataFrame:
     """Keep the most stable dimer of each set of variants and pivot primer against primer."""
     dimers = dimers.assign(dG=pd.to_numeric(dimers["dG"]))
     wobbled = dimers["Primer1"].str.contains("_mut") | dimers["Primer2"].str.contains("_mut")
-    # Only the first digit is removed, so variants 10 and up stay separate (_mut12 -> 2).
-    variants = dimers[wobbled].replace(r"_mut[0-9]", "", regex=True)
+    variants = dimers[wobbled].replace(r"_mut[0-9]+", "", regex=True)
     strongest = variants.groupby(["Primer1", "Primer2"])["dG"].min().reset_index()
     combined = pd.concat([strongest, dimers[~wobbled]], ignore_index=True)
 
