@@ -6,7 +6,12 @@ import pytest
 from primeval.cli import build_parser
 from primeval.params import Method, RunParameters
 from primeval.search import build_automaton, mismatch_variants, parse_bowtie, search_automaton
-from primeval.sequences import expand_ambiguous_dna, load_oligos, mismatch_visualization
+from primeval.sequences import (
+    expand_ambiguous_dna,
+    load_oligos,
+    mismatch_visualization,
+    variant_base_name,
+)
 from primeval.settings import ServerSettings, Settings
 from primeval.thermo import NOT_AVAILABLE, binding
 
@@ -119,3 +124,8 @@ def test_automaton_reports_all_oligos_sharing_a_word(tmp_path: Path) -> None:
         ("p^similar", "plus", 1),
         ("p^reverse", "minus", 0),
     }
+
+
+def test_variant_base_name() -> None:
+    assert variant_base_name("x_mut12_probe") == variant_base_name("x_mut3_probe") == "x"
+    assert variant_base_name("x_mutant_probe") == "x_mutant"

@@ -10,7 +10,12 @@ import pandas as pd
 from primeval.hits import Hit
 from primeval.parallel import parallel_map
 from primeval.params import RunParameters
-from primeval.sequences import ContigStore, mismatch_visualization, strip_probe_suffix
+from primeval.sequences import (
+    ContigStore,
+    mismatch_visualization,
+    strip_probe_suffix,
+    variant_base_name,
+)
 from primeval.thermo import product_tm
 
 RESULT_COLUMNS = [
@@ -114,7 +119,9 @@ def _amplicon_rows(
     }
     if not probes:
         return [row]
-    comment = "More than 1 probe binding to amplicon." if len(probes) > 1 else ""
+    # Variants of a degenerate probe at the same position count as one.
+    sites = {(probe.package, variant_base_name(probe.name), probe.start) for probe in probes}
+    comment = "More than 1 probe binding to amplicon." if len(sites) > 1 else ""
     return [
         row
         | {

@@ -46,6 +46,11 @@ def strip_probe_suffix(name: str) -> str:
     return name.rsplit(PROBE_SUFFIX, 1)[0]
 
 
+def variant_base_name(name: str) -> str:
+    """Return the probe name without variant number, e.g. ``x`` for ``x_mut3_probe``."""
+    return re.sub(r"_mut[0-9]+$", "", strip_probe_suffix(name))
+
+
 def reverse_complement(sequence: str) -> str:
     return str(Seq(sequence).reverse_complement())
 

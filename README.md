@@ -73,10 +73,11 @@ Python packages are locked in `uv.lock`, the aligners in `docker/tools-*.lock` (
 
 `tests/golden/` holds the output of the original 2019 code (commit `c163a72`) on `tests/data/`, produced with Python 3.7, pandas 0.25, Biopython 1.74, primer3-py 0.6.0, BLAST 2.9.0, Bowtie 1.2.3 and samtools 1.9.
 
-Two bug fixes changed some of these files since:
+Three bug fixes changed some of these files since:
 
 - Aho-Corasick search reports all oligos sharing a sequence or variant: all tables of `aho_mm1_cross`, `aho_mm2` and `aho_probes`.
 - Degenerate probes are merged, and `MismatchesProbe` is empty if the merged variants differ: `results_wobbled.csv` of `aho_mm1_cross`, `aho_mm2`, `bowtie_mm2`, `bowtie_mm3_cross` and `bowtie_prebuilt`.
+- Variants of one degenerate probe no longer count as "More than 1 probe binding to amplicon.": `results.csv` and `results_wobbled.csv` of the same five scenarios.
 
 ## Changes from version 1
 
