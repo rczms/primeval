@@ -14,7 +14,7 @@ uv run pytest tests/test_units.py::test_cli_defaults     # single test
 docker build --target test .                             # everything, including golden tests
 ```
 
-A skipped golden test proves nothing about results. After any change to the pipeline, build the Docker `test` target. To run a single golden test there:
+A skipped golden test proves nothing about results. After any change to the pipeline, build the Docker `test` target. To run the tests of a single golden scenario there:
 
 ```bash
 docker build --target test -t primeval-test . &&
@@ -24,6 +24,8 @@ docker run --rm primeval-test pytest -k "golden and bowtie_mm2"
 ## Golden files
 
 `tests/golden/` is the output of the original 2019 code, except for the bug fixes listed in `README.md`, and must not be regenerated from the current code. If a change is meant to alter results, say so explicitly and update the affected files deliberately. For BLAST scenarios only, row order is ignored, because `blastn` itself orders ties differently since 2.9.
+
+Tm and dG depend on the primer3-py version, and the golden data does not contain the mismatches that 2.4.0 changed. `tests/test_thermo.py` covers those. If it fails after an upgrade, results change for users: check the primer3-py changelog and update the README section on melting temperatures along with the test.
 
 ## Architecture
 
@@ -41,7 +43,7 @@ docker run --rm primeval-test pytest -k "golden and bowtie_mm2"
 
 - Oligo ID `<package>^<name>[_mut<N>][_probe]`: `_probe` is how primers and probes are told apart, `_mut<N>` is what `wobble.py` and `dimers.py` group by.
 - Contig ID `<fasta basename>__contigname__<original id>`: the basename also locates the prebuilt genome file a hit came from.
-- Probe package must equal `<primer package>_probes`.
+- Probe package must equal `<primer package>_probes`, unless cross-check is on.
 
 ### Inherited behaviour, kept on purpose
 
