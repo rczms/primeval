@@ -46,7 +46,6 @@ docker run --rm primeval-test pytest -k "golden and bowtie_mm2"
 ### Inherited behaviour, kept on purpose
 
 - Flags in `params.txt` count as true only if they are the string `"True"`, not a YAML boolean.
-- The Aho-Corasick automaton stores one oligo per word, so if two oligos share a sequence or mismatch variant only the last one is reported.
 - The dimer matrix strips only the first digit of `_mut<N>`, so variants 10 and up are not merged.
 - Amplicons are merged into `results_wobbled.csv` only if a primer is degenerate; a degenerate probe alone is not merged.
 - primer3 failures appear as `NaN` cells (and a logged warning), not as errors.

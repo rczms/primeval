@@ -1,6 +1,7 @@
 """The three interchangeable search methods, all producing :class:`Alignment` rows."""
 
 import csv
+from collections import defaultdict
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from functools import partial
@@ -206,20 +207,20 @@ def mismatch_variants(sequence: str, mismatches: int) -> Iterator[str]:
 def build_automaton(oligos: Mapping[str, str], params: RunParameters) -> ahocorasick.Automaton:
     """Index all oligos with all their mismatch variants on both strands.
 
-    The automaton holds one oligo per word: if two oligos share a variant, the one added last
-    wins.
+    Each word maps to every (oligo ID, strand) it may stem from, as similar oligos share variants.
     """
-    automaton = ahocorasick.Automaton()
+    words: defaultdict[str, list[tuple[str, str]]] = defaultdict(list)
     for oligo_id, sequence in oligos.items():
         probe = is_probe(oligo_id)
         limit = params.max_probe_mismatches if probe else params.max_primer_mismatches
         forward = sequence.upper()
-        reverse = reverse_complement(forward)
-        for mismatches in range(limit + 1):
-            for variant in mismatch_variants(forward, mismatches):
-                automaton.add_word(variant, (oligo_id, "plus", len(variant)))
-            for variant in mismatch_variants(reverse, mismatches):
-                automaton.add_word(variant, (oligo_id, "minus", len(variant)))
+        for strand, target in (("plus", forward), ("minus", reverse_complement(forward))):
+            for mismatches in range(limit + 1):
+                for variant in mismatch_variants(target, mismatches):
+                    words[variant].append((oligo_id, strand))
+    automaton = ahocorasick.Automaton()
+    for word, sources in words.items():
+        automaton.add_word(word, (len(word), sources))
     automaton.make_automaton()
     return automaton
 
@@ -238,27 +239,27 @@ def _search_contig(
 ) -> list[Alignment]:
     contig, sequence = haystack
     alignments = []
-    for last_index, (oligo_id, strand, length) in automaton.iter(sequence):
+    for last_index, (length, sources) in automaton.iter(sequence):
         leftmost, rightmost = last_index - length + 2, last_index + 1
-        forward = strand == "plus"
-        hit = sequence[leftmost - 1 : rightmost]
-        if not forward:
-            hit = reverse_complement(hit)
-        mismatches = sum(a != b for a, b in zip(hit, oligos[oligo_id].upper(), strict=True))
-        alignments.append(
-            Alignment(
-                qseqid=oligo_id,
-                sseqid=contig,
-                nident=length - mismatches,
-                qlen=length,
-                length=length,
-                mismatch=mismatches,
-                qstart=1,
-                qend=length,
-                sstart=leftmost if forward else rightmost,
-                sseq=hit,
-                sstrand=strand,
-                send=rightmost if forward else leftmost,
+        target = sequence[leftmost - 1 : rightmost]
+        for oligo_id, strand in sources:
+            forward = strand == "plus"
+            hit = target if forward else reverse_complement(target)
+            mismatches = sum(a != b for a, b in zip(hit, oligos[oligo_id].upper(), strict=True))
+            alignments.append(
+                Alignment(
+                    qseqid=oligo_id,
+                    sseqid=contig,
+                    nident=length - mismatches,
+                    qlen=length,
+                    length=length,
+                    mismatch=mismatches,
+                    qstart=1,
+                    qend=length,
+                    sstart=leftmost if forward else rightmost,
+                    sseq=hit,
+                    sstrand=strand,
+                    send=rightmost if forward else leftmost,
+                )
             )
-        )
     return alignments

@@ -5,7 +5,7 @@ import pytest
 
 from primeval.cli import build_parser
 from primeval.params import Method, RunParameters
-from primeval.search import mismatch_variants, parse_bowtie
+from primeval.search import build_automaton, mismatch_variants, parse_bowtie, search_automaton
 from primeval.sequences import expand_ambiguous_dna, load_oligos, mismatch_visualization
 from primeval.settings import ServerSettings, Settings
 from primeval.thermo import NOT_AVAILABLE, binding
@@ -105,3 +105,17 @@ def test_duplicate_oligo_names_are_rejected(tmp_path: Path) -> None:
     (tmp_path / "pkg.fasta").write_text(">a 1\nACGT\n>a/1\nTTTT\n")
     with pytest.raises(ValueError, match="a_1"):
         load_oligos(tmp_path, probes=False)
+
+
+def test_automaton_reports_all_oligos_sharing_a_word(tmp_path: Path) -> None:
+    contigs = tmp_path / "contigs.fasta"
+    contigs.write_text(">c\nTTTTACCGATTTT\n")
+    oligos = {"p^a": "ACCGA", "p^same": "ACCGA", "p^similar": "ACCGT", "p^reverse": "TCGGT"}
+    params = RunParameters.from_mapping(RAW_PARAMS)
+    hits = search_automaton(build_automaton(oligos, params), oligos, contigs, 1)
+    assert {(hit.qseqid, hit.sstrand, hit.mismatch) for hit in hits if hit.mismatch < 2} >= {
+        ("p^a", "plus", 0),
+        ("p^same", "plus", 0),
+        ("p^similar", "plus", 1),
+        ("p^reverse", "minus", 0),
+    }

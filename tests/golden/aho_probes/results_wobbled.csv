@@ -8,5 +8,5 @@ sampleOne;c2;A_probe;pkgA_probes;231;255;1;============(C/A)============;CGAGCGA
 sampleOne;c1|x;B_pr;pkgB_probes;766;789;0;========================;TCAGTTAAGGTAGTAGGCGCCCTA;58.46;-28.19
 sampleOne;c3;B_pr;pkgB_probes;281;304;0;========================;TCAGTTAAGGTAGTAGGCGCCCTA;58.46;-28.19
 sampleTwo;c4;B_pr;pkgB_probes;949;972;0;========================;TCAGTTAAGGTAGTAGGCGCCCTA;58.46;-28.19
-sampleTwo;c4;D_pr;pkgD_probes;281;304;0;========================;AGACACATATTTGAGTGGAGGGTC;56.13;-27.0
+sampleTwo;c4;D_pr;pkgD_probes;281;304;0-1;;AGACACATATTTGAGTGGAGGGTC;54.21-56.13;-27.0--24.98
 sampleTwo;c4;D_pr;pkgD_probes;665;688;1;=======================(C/A);AGACACATATTTGAGTGGAGGGTA;56.12;-26.2
