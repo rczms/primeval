@@ -22,10 +22,10 @@ _PROBE_RANGES = ["NoMismatchesProbe", "Tm", "dG"]
 def collapse_amplicons(results: pd.DataFrame) -> pd.DataFrame:
     return _collapse(
         results,
-        oligo_columns=["Primer1", "Primer2"],
+        oligo_columns=["Primer1", "Primer2", "Probe"],
         key=_AMPLICON_KEY,
         ranges=_AMPLICON_RANGES,
-        cleared=["MismatchesLeft", "MismatchesRight"],
+        cleared=[["MismatchesLeft", "MismatchesRight"], ["MismatchesProbe"]],
     )
 
 
@@ -35,7 +35,7 @@ def collapse_probes(results: pd.DataFrame) -> pd.DataFrame:
         oligo_columns=["Probe"],
         key=_PROBE_KEY,
         ranges=_PROBE_RANGES,
-        cleared=["MismatchesProbe"],
+        cleared=[["MismatchesProbe"]],
     )
 
 
@@ -45,9 +45,12 @@ def _collapse(
     oligo_columns: Sequence[str],
     key: list[str],
     ranges: Sequence[str],
-    cleared: Sequence[str],
+    cleared: Sequence[Sequence[str]],
 ) -> pd.DataFrame:
-    """Group variants binding to the same place; rows of plain oligos come first, unchanged."""
+    """Group variants binding to the same place; rows of plain oligos come first, unchanged.
+
+    ``cleared`` lists sets of columns to empty if the variants of a group differ in any of them.
+    """
     columns = list(results.columns)
     rows = results.to_dict("records")
     plain = [row for row in rows if not any("_mut" in row[name] for name in oligo_columns)]
@@ -66,7 +69,9 @@ def _collapse(
         merged = dict(group[0])
         if len(group) > 1:
             merged |= {name: _value_range([row[name] for row in group]) for name in ranges}
-            merged |= dict.fromkeys(cleared, "")
+            for names in cleared:
+                if any(row[name] != group[0][name] for row in group for name in names):
+                    merged |= dict.fromkeys(names, "")
         collapsed.append(merged)
 
     return pd.DataFrame(plain + collapsed, columns=columns, dtype=object)

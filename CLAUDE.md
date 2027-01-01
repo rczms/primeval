@@ -23,7 +23,7 @@ docker run --rm primeval-test pytest -k "golden and bowtie_mm2"
 
 ## Golden files
 
-`tests/golden/` is the output of the original 2019 code and must not be regenerated from the current code. If a change is meant to alter results, say so explicitly and update the affected files deliberately. For BLAST scenarios only, row order is ignored, because `blastn` itself orders ties differently since 2.9.
+`tests/golden/` is the output of the original 2019 code, except for the bug fixes listed in `README.md`, and must not be regenerated from the current code. If a change is meant to alter results, say so explicitly and update the affected files deliberately. For BLAST scenarios only, row order is ignored, because `blastn` itself orders ties differently since 2.9.
 
 ## Architecture
 
@@ -46,5 +46,4 @@ docker run --rm primeval-test pytest -k "golden and bowtie_mm2"
 ### Inherited behaviour, kept on purpose
 
 - Flags in `params.txt` count as true only if they are the string `"True"`, not a YAML boolean.
-- Amplicons are merged into `results_wobbled.csv` only if a primer is degenerate; a degenerate probe alone is not merged.
 - primer3 failures appear as `NaN` cells (and a logged warning), not as errors.
