@@ -1,0 +1,1 @@
+Sequence;Contig;Primer1;Primer2;Probe;Primer1Package;Primer2Package;ProbePackage;StartPos1;EndPos1;StartPos2;EndPos2;StartPos3;EndPos3;Primer1Tm;Primer2Tm;ProbeTm;Primer1dG;Primer2dG;ProbedG;ProductSize;ProductTm;NoMismatchesLeft;NoMismatchesRight;NoMismatchesProbe;MismatchesLeft;MismatchesRight;MismatchesProbe;Comment;Product

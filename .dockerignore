@@ -1,0 +1,9 @@
+*
+!docker/*.lock
+!pyproject.toml
+!uv.lock
+!README.md
+!LICENSE
+!src
+!tests
+**/__pycache__

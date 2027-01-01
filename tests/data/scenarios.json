@@ -1,0 +1,17 @@
+{
+ "blast_mm0":      {"method":"blast","pm":0,"bm":0},
+ "blast_mm2":      {"method":"blast","pm":2,"bm":2},
+ "blast_mm3_cross":{"method":"blast","pm":3,"bm":1,"cross":"True"},
+ "blast_probes":   {"method":"blast","pm":1,"bm":1,"probes_only":"True"},
+ "bowtie_mm0":     {"method":"bowtie","pm":0,"bm":0},
+ "bowtie_mm2":     {"method":"bowtie","pm":2,"bm":2},
+ "bowtie_mm3_cross":{"method":"bowtie","pm":1,"bm":3,"cross":"True"},
+ "bowtie_prebuilt":{"method":"bowtie","pm":1,"bm":1,"dbs":"genomeX,unknown"},
+ "bowtie_probes":  {"method":"bowtie","pm":2,"bm":2,"probes_only":"True"},
+ "aho_mm0":        {"method":"aho-corasick","pm":0,"bm":0},
+ "aho_mm2":        {"method":"aho-corasick","pm":2,"bm":2},
+ "aho_mm1_cross":  {"method":"aho-corasick","pm":1,"bm":1,"cross":"True"},
+ "aho_probes":     {"method":"aho-corasick","pm":1,"bm":1,"probes_only":"True"},
+ "aho_dimer":      {"method":"aho-corasick","pm":0,"bm":0,"dimer":"True"},
+ "aho_small_product":{"method":"aho-corasick","pm":0,"bm":0,"size":50}
+}

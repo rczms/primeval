@@ -1,0 +1,37 @@
+services:
+  server:
+    build: .
+    image: primeval:2.0.0
+    command: ["serve"]
+    env_file: .env
+    environment:
+      PRIMEVAL_REDIS_URL: redis://redis:6379/0
+    volumes:
+      - data:/data
+    depends_on:
+      redis:
+        condition: service_healthy
+    init: true
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    # Lets a running job finish on shutdown; jobs killed afterwards are reported as failed.
+    stop_grace_period: 10m
+
+  redis:
+    image: redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  data:
+  redis:

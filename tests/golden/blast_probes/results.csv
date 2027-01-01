@@ -1,0 +1,11 @@
+Sequence;Contig;Probe;ProbePackage;StartPos;EndPos;NoMismatchesProbe;MismatchesProbe;HitSequence;Tm;dG
+sampleTwo;c6;A_probe;pkgA_probes;171;195;0;=========================;CGAGCGACGCGACGACATTCTGCTC;66.01;-35.37
+sampleTwo;c6;A_probe;pkgA_probes;226;250;0;=========================;CGAGCGACGCGACGACATTCTGCTC;66.01;-35.37
+sampleOne;c2;A_probe;pkgA_probes;567;591;0;=========================;CGAGCGACGCGACGACATTCTGCTC;66.01;-35.37
+sampleOne;c1|x;A_probe;pkgA_probes;381;405;0;=========================;CGAGCGACGCGACGACATTCTGCTC;66.01;-35.37
+sampleOne;c3;A_probe;pkgA_probes;565;589;0;=========================;CGAGCGACGCGACGACATTCTGCTC;66.01;-35.37
+sampleTwo;c4;B_pr;pkgB_probes;949;972;0;========================;TCAGTTAAGGTAGTAGGCGCCCTA;58.46;-28.19
+sampleOne;c3;B_pr;pkgB_probes;281;304;0;========================;TCAGTTAAGGTAGTAGGCGCCCTA;58.46;-28.19
+sampleOne;c1|x;B_pr;pkgB_probes;766;789;0;========================;TCAGTTAAGGTAGTAGGCGCCCTA;58.46;-28.19
+sampleTwo;c4;D_pr_mut2;pkgD_probes;281;304;0;========================;AGACACATATTTGAGTGGAGGGTC;56.13;-27.0
+sampleTwo;c4;D_pr_mut2;pkgD_probes;665;688;1;=======================(C/A);AGACACATATTTGAGTGGAGGGTA;56.12;-26.2
