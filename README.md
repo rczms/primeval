@@ -10,6 +10,20 @@ If you use PRIMEval in your research, please cite:
 
 > Conzemius R, Hendling M, Pabinger S, Barišić I. PRIMEval: Optimization and screening of multiplex oligonucleotide assays. *Scientific Reports* 9, 19286 (2019). https://doi.org/10.1038/s41598-019-55883-4
 
+### Source code at the time of publication
+
+This repository now contains version 2, a modernized package with bug fixes. The publication describes version 1, which is preserved in commit [`c163a72`](https://github.com/rczms/primeval/tree/c163a72517bd1028cb91d55d1143e0f286be68aa) (May 2019):
+
+```bash
+git clone https://github.com/rczms/primeval.git primeval-v1
+cd primeval-v1
+git checkout c163a72517bd1028cb91d55d1143e0f286be68aa
+```
+
+Or [download it as a ZIP file](https://github.com/rczms/primeval/archive/c163a72517bd1028cb91d55d1143e0f286be68aa.zip).
+
+Version 1 needs library versions from 2019 (see [Development](#development)) and the paths of the external tools filled in in `PRIMeval.py`. `PRIMeval_local.py` does not start as published, because its call in line 142 lacks the probe concentration and annealing temperature. See [Changes from version 1](#changes-from-version-1) for what is different in version 2.
+
 ## Quick start
 
 ```bash
