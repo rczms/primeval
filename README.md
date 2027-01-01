@@ -12,15 +12,13 @@ If you use PRIMEval in your research, please cite:
 
 ### Source code at the time of publication
 
-This repository now contains version 2, a modernized package with bug fixes. The publication describes version 1, which is preserved in commit [`c163a72`](https://github.com/rczms/primeval/tree/c163a72517bd1028cb91d55d1143e0f286be68aa) (May 2019):
+This repository now contains version 2 (tag `v2.0`), a modernized package with bug fixes. The publication describes version 1, which is preserved as tag [`v1.0`](https://github.com/rczms/primeval/tree/v1.0) (commit `c163a72`, May 2019):
 
 ```bash
-git clone https://github.com/rczms/primeval.git primeval-v1
-cd primeval-v1
-git checkout c163a72517bd1028cb91d55d1143e0f286be68aa
+git clone --branch v1.0 https://github.com/rczms/primeval.git primeval-v1
 ```
 
-Or [download it as a ZIP file](https://github.com/rczms/primeval/archive/c163a72517bd1028cb91d55d1143e0f286be68aa.zip).
+Or [download it as a ZIP file](https://github.com/rczms/primeval/archive/refs/tags/v1.0.zip).
 
 Version 1 needs library versions from 2019 (see [Development](#development)) and the paths of the external tools filled in in `PRIMeval.py`. `PRIMeval_local.py` does not start as published, because its call in line 142 lacks the probe concentration and annealing temperature. See [Changes from version 1](#changes-from-version-1) for what is different in version 2.
 
