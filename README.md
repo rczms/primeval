@@ -4,6 +4,12 @@ PRIMEval evaluates PCR primers and probes in silico. It aligns oligos to contigs
 
 It runs standalone from the command line, or as the job daemon behind a web frontend (not part of this repository).
 
+## Citation
+
+If you use PRIMEval in your research, please cite:
+
+> Conzemius R, Hendling M, Pabinger S, Barišić I. PRIMEval: Optimization and screening of multiplex oligonucleotide assays. *Scientific Reports* 9, 19286 (2019). https://doi.org/10.1038/s41598-019-55883-4
+
 ## Quick start
 
 ```bash
